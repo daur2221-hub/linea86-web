@@ -278,6 +278,45 @@
       .notas-laterales .nota + .nota{border-top:1px solid var(--linea);padding-top:clamp(28px,4vw,44px)}
       @media (max-width:820px){.notas-rejilla{grid-template-columns:1fr}}
 
+      /* Nota completa */
+      .nota-completa-rejilla{
+        display:grid;grid-template-columns:220px minmax(0,1fr);
+        gap:clamp(32px,6vw,88px);align-items:start;
+      }
+      .nota-completa-lateral{position:sticky;top:120px}
+      .nota-completa-volver{
+        font-weight:600;font-size:15px;color:var(--cafe);text-decoration:none;
+        display:inline-flex;align-items:center;gap:8px;min-height:40px;
+        border-bottom:1.5px solid var(--arena);padding-bottom:2px;
+        transition:border-color .25s ease,color .25s ease;
+      }
+      .nota-completa-volver:hover{color:var(--cafe-oscuro);border-color:var(--cafe)}
+      .nota-completa-cuerpo{max-width:720px}
+      .nota-completa-cuerpo h2{font-size:clamp(36px,4.6vw,56px)}
+      .nota-completa-intro{
+        font-family:var(--serif);font-size:clamp(20px,2.2vw,24px);line-height:1.5;
+        color:#3d3a33;margin:30px 0 8px;
+      }
+      .nota-completa-bloque{padding-block:26px;border-bottom:1px solid var(--linea)}
+      .nota-completa-bloque h3{
+        font-family:var(--serif);font-weight:500;font-size:clamp(25px,2.8vw,32px);
+        line-height:1.22;margin:0 0 12px;
+      }
+      .nota-completa-bloque p,.nota-completa-cierre-texto{color:#3d3a33;margin:0;font-size:17.5px}
+      .nota-completa-cierre-texto{margin-top:34px}
+      .nota-completa-cta{margin-top:22px;font-size:17.5px}
+      .nota-completa-cta a{
+        color:var(--cafe);font-weight:500;text-decoration:none;
+        border-bottom:1.5px solid var(--arena);padding-bottom:2px;
+        transition:border-color .25s ease,color .25s ease;
+      }
+      .nota-completa-cta a:hover{color:var(--cafe-oscuro);border-color:var(--cafe)}
+      @media (max-width:820px){
+        .nota-completa-rejilla{grid-template-columns:1fr;gap:8px}
+        .nota-completa-lateral{position:static}
+        .nota-completa-cuerpo h2{margin-top:10px}
+      }
+
       /* Plantillas */
       .plantillas-rejilla{
         display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -534,7 +573,7 @@
             <p class="antetitulo">Notas de cocina</p>
             <h2 id="titulo-notas">Lo que aprendemos en cocina, contado con calma.</h2>
             <div class="linea-titulo" aria-hidden="true"></div>
-            <p>Las escribimos desde la barra, entre servicio y servicio. Las estamos preparando y muy pronto podrás leerlas aquí.</p>
+            <p>Las escribimos desde la barra, entre servicio y servicio. Ya puedes leer la primera aquí; las demás vienen en camino.</p>
           </div>
 
           <div class="notas-rejilla">
@@ -555,17 +594,65 @@
 
               <article class="nota revelar" data-retraso="2">
                 <p class="nota-categoria">Operación</p>
-                <h3>Cinco revisiones antes de abrir: la rutina que evita el caos del servicio</h3>
-                <p>Diez minutos de revisión tranquila antes del primer cliente valen más que una hora apagando fuegos con la cocina llena.</p>
-                <span class="nota-proximamente">Próximamente</span>
+                <h3>Cinco revisiones antes de abrir</h3>
+                <p>La mayoría de los días que el servicio se pone feo, no es por el cliente. Es por algo que ya estaba mal desde que abriste y no lo viste.</p>
+                <a class="nota-enlace" href="#cinco-revisiones-antes-de-abrir">Leer la nota <span aria-hidden="true">↓</span></a>
               </article>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Nota completa: Cinco revisiones antes de abrir -->
+      <section id="cinco-revisiones-antes-de-abrir" aria-labelledby="titulo-cinco-revisiones">
+        <div class="contenedor nota-completa-rejilla">
+          <div class="nota-completa-lateral revelar">
+            <p class="nota-categoria">Operación</p>
+            <a class="nota-completa-volver" href="#notas-de-cocina"><span aria-hidden="true">↑</span> Notas de cocina</a>
+          </div>
+
+          <article class="nota-completa-cuerpo">
+            <div class="revelar">
+              <h2 id="titulo-cinco-revisiones">Cinco revisiones antes de abrir</h2>
+              <div class="linea-titulo" aria-hidden="true"></div>
+              <p class="nota-completa-intro">La mayoría de los días que el servicio se pone feo, no es por el cliente. Es por algo que ya estaba mal desde que abriste y no lo viste. Esto reviso yo antes de abrir. Son como diez minutos.</p>
+            </div>
+
+            <div class="nota-completa-bloque revelar">
+              <h3>1. ¿Alcanza lo crítico?</h3>
+              <p>No todo el inventario, nomás lo que si se acaba, se acaba el servicio: tu proteína, el pan, el café, el gas. Si algo va justo, se decide en la mañana: se compra, se cambia el platillo o de plano hoy no sale. Lo que no se vale es darte cuenta a medio <em>rush</em>.</p>
+            </div>
+
+            <div class="nota-completa-bloque revelar">
+              <h3>2. El refri</h3>
+              <p>Ábrelo y toca las cosas. ¿Está frío? ¿O nomás hace ruido? Checa que nada se haya quedado fuera anoche y que lo crudo siga abajo. Te enteras cuando ya echaste a perder el producto, y eso es dinero que estamos tirando a la basura.</p>
+            </div>
+
+            <div class="nota-completa-bloque revelar">
+              <h3>3. Prende todo antes</h3>
+              <p>Plancha, freidora, cafetera, licuadora. Todo prendido y probado antes del primer cliente. Si algo no arranca, todavía hay tiempo de resolver. Con la comanda en la mano ya no.</p>
+            </div>
+
+            <div class="nota-completa-bloque revelar">
+              <h3>4. Tu estación</h3>
+              <p>Cuchillo, tablas, pinzas, trapo, sal, <em>cambros</em> llenos. Todo a la mano. Cada vuelta a la alacena en pleno servicio es tiempo, y ese tiempo lo espera el cliente.</p>
+            </div>
+
+            <div class="nota-completa-bloque revelar">
+              <h3>5. La caja</h3>
+              <p>Cambio, terminal cargada, precios claros. Suena obvio hasta que el primer cliente te paga con uno de quinientos o la terminal amanece sin pila.</p>
+            </div>
+
+            <div class="revelar">
+              <p class="nota-completa-cierre-texto">No es una lista para pegar en la pared y olvidarla. Es darte una vuelta por la cocina preguntándote qué puede fallar hoy. Casi siempre no falla nada, pero el día que sí, agradeces haberlo revisado.</p>
+              <p class="nota-completa-cta"><a href="#contacto"><em>Si quieres, en el diagnóstico gratis revisamos cómo abres tu cocina y lo dejamos por escrito.</em></a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- Plantillas -->
-      <section id="plantillas" aria-labelledby="titulo-plantillas">
+      <section class="seccion-clara" id="plantillas" aria-labelledby="titulo-plantillas">
         <div class="contenedor plantillas-rejilla">
           <div class="encabezado-seccion revelar">
             <p class="antetitulo">Plantillas</p>
