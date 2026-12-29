@@ -292,6 +292,63 @@
         transition:background .25s ease,color .25s ease,transform .25s ease;
       }
       .canal:hover .canal-flecha{background:#f3ecdc;color:var(--cafe-verdoso);transform:translate(2px,-2px)}
+
+      /* Formulario de contacto (abre Messenger con el mensaje armado) */
+      .contacto-rejilla{
+        display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+        gap:clamp(36px,5vw,72px);align-items:start;
+      }
+      .formulario{
+        background:var(--crema-suave);color:var(--tinta);
+        border-radius:20px;padding:clamp(26px,4vw,40px);
+      }
+      .formulario h3{
+        font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.8vw,30px);
+        line-height:1.2;margin:0 0 8px;
+      }
+      .formulario-intro{color:var(--concreto);font-size:15.5px;margin:0 0 26px}
+      .campo{margin-bottom:20px}
+      .campo label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+      .campo input,.campo textarea{
+        width:100%;font-family:inherit;font-size:16px;line-height:1.5;color:var(--tinta);
+        background:#fffdf7;border:1.5px solid var(--arena);border-radius:12px;
+        padding:13px 16px;transition:border-color .25s ease;
+      }
+      .campo textarea{resize:vertical;min-height:110px}
+      .campo input::placeholder,.campo textarea::placeholder{color:#8a8378}
+      .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--cafe)}
+      .campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--cafe);outline-offset:2px}
+      .formulario-boton{
+        width:100%;justify-content:center;border:none;cursor:pointer;font-family:inherit;
+        margin-top:4px;
+      }
+      .formulario-nota{font-size:14px;color:var(--concreto);margin:16px 0 0;text-align:center}
+      .formulario-estado{
+        margin-top:20px;padding-top:18px;border-top:1px solid var(--linea);
+        font-size:14.5px;color:#3d3a33;
+      }
+      .formulario-estado p{margin:0 0 12px}
+      .formulario-estado-acciones{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+      .formulario-estado a{
+        font-weight:600;color:var(--cafe);text-decoration:none;
+        border-bottom:1.5px solid var(--arena);padding-bottom:2px;
+        display:inline-flex;align-items:center;min-height:38px;
+      }
+      .formulario-estado a:hover{border-color:var(--cafe)}
+      .boton-copiar{
+        font-family:inherit;font-size:14.5px;font-weight:600;color:var(--cafe);
+        background:none;border:none;border-bottom:1.5px solid var(--arena);
+        padding:0 0 2px;cursor:pointer;min-height:38px;
+      }
+      .boton-copiar:hover{border-color:var(--cafe)}
+      .canales-titulo{
+        font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.6vw,28px);
+        line-height:1.2;color:#fbf7ee;margin:6px 0 10px;
+      }
+      .canales-intro{color:#ddd2ba;font-size:15.5px;margin:0 0 26px;max-width:32em}
+      @media (max-width:860px){
+        .contacto-rejilla{grid-template-columns:1fr;gap:40px}
+      }
       .pie{
         display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between;
         padding-block:30px 38px;margin-top:clamp(44px,6vw,68px);
@@ -526,24 +583,61 @@
             <p class="antetitulo">Contacto</p>
             <h2 id="titulo-contacto">Platiquemos de tu cocina.</h2>
             <div class="linea-titulo" aria-hidden="true"></div>
-            <p class="contacto-intro">Escríbenos por el canal que uses más. Cuéntanos qué vendes y qué te preocupa; de ahí agendamos tu diagnóstico gratis de 30 minutos.</p>
+            <p class="contacto-intro">Cuéntanos en tres renglones qué vendes y qué te preocupa; de ahí agendamos tu diagnóstico gratis de 30 minutos.</p>
           </div>
 
-          <div class="canales">
-            <a class="canal revelar" href="https://www.facebook.com/profile.php?id=61598139872657" target="_blank" rel="noopener">
-              <span>
-                <span class="canal-nombre">Facebook</span>
-                <span class="canal-detalle">Línea 86 · mensajes y notas de cocina</span>
-              </span>
-              <span class="canal-flecha" aria-hidden="true">↗</span>
-            </a>
-            <a class="canal revelar" data-retraso="1" href="https://www.instagram.com/linea86.mx" target="_blank" rel="noopener">
-              <span>
-                <span class="canal-nombre">Instagram</span>
-                <span class="canal-detalle">@linea86.mx</span>
-              </span>
-              <span class="canal-flecha" aria-hidden="true">↗</span>
-            </a>
+          <div class="contacto-rejilla">
+            <form class="formulario revelar" id="formulario-contacto">
+              <h3>Pide tu diagnóstico gratis</h3>
+              <p class="formulario-intro">Llena esto y te llevamos a Messenger con el mensaje ya escrito. Solo le das enviar y ahí seguimos la plática.</p>
+
+              <div class="campo">
+                <label for="campo-nombre">Tu nombre</label>
+                <input id="campo-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej. Mariana" required />
+              </div>
+
+              <div class="campo">
+                <label for="campo-vende">¿Qué vende tu negocio?</label>
+                <input id="campo-vende" name="vende" type="text" maxlength="140" placeholder="Ej. Cafetería: café, frappés y crepas" required />
+              </div>
+
+              <div class="campo">
+                <label for="campo-preocupa">¿Qué te preocupa de tu cocina?</label>
+                <textarea id="campo-preocupa" name="preocupa" rows="4" maxlength="600" placeholder="Ej. No sé si mis precios dejan ganancia y cada semana compro de más." required></textarea>
+              </div>
+
+              <button class="boton formulario-boton" type="submit">Enviar por Messenger <span aria-hidden="true">↗</span></button>
+              <p class="formulario-nota">Sin registro y sin compromiso: la conversación queda en tu Messenger.</p>
+
+              <div class="formulario-estado" id="formulario-estado" hidden>
+                <p aria-live="polite">Tu mensaje quedó armado. Si Messenger no se abrió, ábrelo desde aquí:</p>
+                <div class="formulario-estado-acciones">
+                  <a id="enlace-messenger" href="https://m.me/61598139872657" target="_blank" rel="noopener">Abrir Messenger ↗</a>
+                  <button class="boton-copiar" id="boton-copiar" type="button">Copiar mi mensaje</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="revelar" data-retraso="1">
+              <h3 class="canales-titulo">¿Prefieres escribir directo?</h3>
+              <p class="canales-intro">También nos encuentras en nuestras redes, con las notas de cocina y los mensajes abiertos.</p>
+              <div class="canales">
+                <a class="canal" href="https://www.facebook.com/profile.php?id=61598139872657" target="_blank" rel="noopener">
+                  <span>
+                    <span class="canal-nombre">Facebook</span>
+                    <span class="canal-detalle">Línea 86 · mensajes y notas de cocina</span>
+                  </span>
+                  <span class="canal-flecha" aria-hidden="true">↗</span>
+                </a>
+                <a class="canal" href="https://www.instagram.com/linea86.mx" target="_blank" rel="noopener">
+                  <span>
+                    <span class="canal-nombre">Instagram</span>
+                    <span class="canal-detalle">@linea86.mx</span>
+                  </span>
+                  <span class="canal-flecha" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           <footer class="pie">
@@ -622,6 +716,62 @@
           window.addEventListener('scroll', alDesplazar, { passive: true });
           window.addEventListener('resize', alDesplazar);
           actualizar();
+        }
+
+        /* Formulario: arma el mensaje y abre Messenger de Línea 86.
+           No hay servidor detrás; el envío lo hace la persona en Messenger. */
+        var formulario = document.getElementById('formulario-contacto');
+        if (formulario) {
+          var estado = document.getElementById('formulario-estado');
+          var enlaceMessenger = document.getElementById('enlace-messenger');
+          var botonCopiar = document.getElementById('boton-copiar');
+          var mensajeArmado = '';
+
+          formulario.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            var nombre = document.getElementById('campo-nombre').value.trim();
+            var vende = document.getElementById('campo-vende').value.trim();
+            var preocupa = document.getElementById('campo-preocupa').value.trim();
+            if (!nombre || !vende || !preocupa) {
+              formulario.reportValidity();
+              return;
+            }
+            mensajeArmado =
+              'Hola, Línea 86. Soy ' + nombre + '.\n' +
+              'Mi negocio vende: ' + vende + '.\n' +
+              'Lo que me preocupa: ' + preocupa + '\n' +
+              'Quisiera agendar mi diagnóstico gratis de 30 minutos.';
+            var url = 'https://m.me/61598139872657?text=' + encodeURIComponent(mensajeArmado);
+            enlaceMessenger.href = url;
+            estado.hidden = false;
+            botonCopiar.textContent = 'Copiar mi mensaje';
+            window.open(url, '_blank', 'noopener');
+          });
+
+          botonCopiar.addEventListener('click', function () {
+            if (!mensajeArmado) return;
+            var copiado = function () { botonCopiar.textContent = 'Mensaje copiado ✓'; };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(mensajeArmado).then(copiado, function () {
+                botonCopiar.textContent = 'No se pudo copiar; escríbelo en el chat';
+              });
+            } else {
+              var temporal = document.createElement('textarea');
+              temporal.value = mensajeArmado;
+              temporal.setAttribute('readonly', '');
+              temporal.style.position = 'absolute';
+              temporal.style.left = '-9999px';
+              document.body.appendChild(temporal);
+              temporal.select();
+              try {
+                document.execCommand('copy');
+                copiado();
+              } catch (error) {
+                botonCopiar.textContent = 'No se pudo copiar; escríbelo en el chat';
+              }
+              document.body.removeChild(temporal);
+            }
+          });
         }
       })();
     </script>
